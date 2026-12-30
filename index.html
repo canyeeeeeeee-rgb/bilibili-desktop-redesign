@@ -1,0 +1,232 @@
+
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Bilibili - 首页重设计</title>
+<style>
+* { box-sizing: border-box; margin: 0; padding: 0; }
+body {
+  font-family: Arial, "Microsoft YaHei", sans-serif;
+  background: #f4f6fa;
+  color: #252933;
+}
+header {
+  height: 68px;
+  background: white;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0 6%;
+  box-shadow: 0 2px 12px #00000008;
+  position: sticky;
+  top: 0;
+  z-index: 10;
+}
+.logo { font-size: 25px; font-weight: 800; color: #00a1d6; }
+nav { display: flex; gap: 25px; color: #555; font-size: 14px; }
+nav a { text-decoration: none; color: inherit; }
+nav a:hover { color: #00a1d6; }
+.search {
+  width: 280px;
+  display: flex;
+  background: #f1f3f7;
+  border-radius: 22px;
+  padding: 10px 15px;
+}
+.search input {
+  border: 0; outline: 0; background: transparent;
+  width: 100%; font-size: 14px;
+}
+.search button {
+  border: 0; background: transparent;
+  cursor: pointer; font-size: 16px;
+}
+.profile { font-size: 14px; color: #666; cursor: pointer; }
+main { max-width: 1280px; margin: 30px auto; padding: 0 24px; }
+.hero {
+  min-height: 220px;
+  border-radius: 18px;
+  padding: 40px;
+  color: white;
+  background: linear-gradient(115deg,#0879c9,#43c6db);
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  margin-bottom: 30px;
+}
+.hero h1 { font-size: 32px; margin-bottom: 12px; }
+.hero p { opacity: .9; line-height: 1.7; }
+.section-title {
+  display: flex; align-items: center;
+  justify-content: space-between; margin-bottom: 18px;
+}
+.section-title h2 { font-size: 22px; }
+.refresh {
+  border: 0; background: white; color: #00a1d6;
+  padding: 9px 15px; border-radius: 18px; cursor: pointer;
+}
+.categories { display: flex; gap: 10px; margin-bottom: 22px; flex-wrap: wrap; }
+.category {
+  border: 0; background: white; padding: 9px 18px;
+  border-radius: 20px; cursor: pointer; color: #555;
+}
+.category.active, .category:hover {
+  background: #00a1d6; color: white;
+}
+.video-grid {
+  display: grid;
+  grid-template-columns: repeat(4,1fr);
+  gap: 22px;
+}
+.video-card {
+  background: white; border-radius: 12px;
+  overflow: hidden; cursor: pointer;
+  transition: transform .2s, box-shadow .2s;
+}
+.video-card:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 8px 24px #1d355710;
+}
+.cover {
+  height: 145px;
+  display: flex; align-items: center; justify-content: center;
+  font-size: 42px; color: white;
+}
+.cover.one { background: linear-gradient(135deg,#6a8dff,#a8c0ff); }
+.cover.two { background: linear-gradient(135deg,#ff9a76,#ffd18a); }
+.cover.three { background: linear-gradient(135deg,#4ab7a5,#a3e6ce); }
+.cover.four { background: linear-gradient(135deg,#9472c7,#d4b5f5); }
+.cover.five { background: linear-gradient(135deg,#4e789e,#9ac4db); }
+.cover.six { background: linear-gradient(135deg,#d46d91,#f6b2bd); }
+.cover.seven { background: linear-gradient(135deg,#7777a8,#b7b8e8); }
+.cover.eight { background: linear-gradient(135deg,#bd9656,#efd59a); }
+.video-info { padding: 13px; }
+.video-info h3 {
+  font-size: 14px; line-height: 1.5;
+  height: 42px; overflow: hidden; margin-bottom: 10px;
+}
+.video-info p { font-size: 12px; color: #999; }
+footer {
+  text-align: center; color: #999;
+  font-size: 12px; padding: 45px 15px;
+}
+@media (max-width: 900px) {
+  nav { display: none; }
+  .video-grid { grid-template-columns: repeat(2,1fr); }
+}
+@media (max-width: 560px) {
+  header { padding: 0 16px; height: 58px; gap: 12px; }
+  .logo { font-size: 21px; }
+  .search { width: auto; flex: 1; min-width: 0; }
+  .search input { min-width: 0; }
+  .profile { flex-shrink: 0; white-space: nowrap; }
+  main { margin-top: 18px; padding: 0 14px; }
+  .hero { min-height: 170px; padding: 25px; }
+  .hero h1 { font-size: 25px; }
+  .video-grid { grid-template-columns: 1fr; gap: 16px; }
+  .cover { height: 180px; }
+}
+</style>
+</head>
+<body>
+
+<header>
+  <div class="logo">bilibili</div>
+  <nav>
+    <a href="#">首页</a>
+    <a href="#">动画</a>
+    <a href="#">番剧</a>
+    <a href="#">游戏</a>
+    <a href="#">知识</a>
+    <a href="#">生活</a>
+  </nav>
+  <div class="search">
+    <input id="searchInput" placeholder="搜索你感兴趣的内容">
+    <button onclick="searchVideos()">⌕</button>
+  </div>
+  <div class="profile" onclick="location.href='profile.html'">个人空间</div>
+</header>
+
+<main>
+  <section class="hero">
+    <h1>发现更多精彩</h1>
+    <p>每一次点击，都能遇见新的灵感。<br>在这里，探索你感兴趣的世界。</p>
+  </section>
+
+  <div class="section-title">
+    <h2>为你推荐</h2>
+    <button class="refresh" onclick="shuffleVideos()">↻ 换一换</button>
+  </div>
+
+  <div class="categories">
+    <button class="category active" onclick="filterVideos('全部',this)">全部</button>
+    <button class="category" onclick="filterVideos('科技',this)">科技</button>
+    <button class="category" onclick="filterVideos('生活',this)">生活</button>
+    <button class="category" onclick="filterVideos('游戏',this)">游戏</button>
+    <button class="category" onclick="filterVideos('知识',this)">知识</button>
+  </div>
+
+  <section class="video-grid" id="videoGrid">
+    <article class="video-card" onclick="location.href='video.html'" data-category="科技">
+      <div class="cover one">💻</div>
+      <div class="video-info"><h3>科技改变生活：未来数码产品体验</h3><p>科技频道 · 12.8万播放</p></div>
+    </article>
+    <article class="video-card" onclick="location.href='video.html'" data-category="生活">
+      <div class="cover two">🍰</div>
+      <div class="video-info"><h3>周末治愈计划：制作一份精致甜点</h3><p>生活频道 · 8.6万播放</p></div>
+    </article>
+    <article class="video-card" onclick="location.href='video.html'" data-category="游戏">
+      <div class="cover three">🎮</div>
+      <div class="video-info"><h3>本周值得体验的独立游戏推荐</h3><p>游戏频道 · 20.1万播放</p></div>
+    </article>
+    <article class="video-card" onclick="location.href='video.html'" data-category="知识">
+      <div class="cover four">🌌</div>
+      <div class="video-info"><h3>宇宙究竟有多大？带你探索星空</h3><p>知识频道 · 15.3万播放</p></div>
+    </article>
+    <article class="video-card" onclick="location.href='video.html'" data-category="科技">
+      <div class="cover five">📷</div>
+      <div class="video-info"><h3>摄影入门：如何拍出电影感画面</h3><p>科技频道 · 6.2万播放</p></div>
+    </article>
+    <article class="video-card" onclick="location.href='video.html'" data-category="生活">
+      <div class="cover six">🏙️</div>
+      <div class="video-info"><h3>城市漫游：记录街道里的日常</h3><p>生活频道 · 9.4万播放</p></div>
+    </article>
+    <article class="video-card" onclick="location.href='video.html'" data-category="知识">
+      <div class="cover seven">📚</div>
+      <div class="video-info"><h3>设计思维：从观察到创造</h3><p>知识频道 · 4.7万播放</p></div>
+    </article>
+    <article class="video-card" onclick="location.href='video.html'" data-category="游戏">
+      <div class="cover eight">🕹️</div>
+      <div class="video-info"><h3>游戏世界中的美术与视觉设计</h3><p>游戏频道 · 11.2万播放</p></div>
+    </article>
+  </section>
+</main>
+
+<footer>本页面为课程设计练习，与哔哩哔哩官方无关。</footer>
+
+<script>
+function filterVideos(category, button) {
+  document.querySelectorAll('.category').forEach(b => b.classList.remove('active'));
+  button.classList.add('active');
+  document.querySelectorAll('.video-card').forEach(card => {
+    card.style.display = category === '全部' || card.dataset.category === category ? '' : 'none';
+  });
+}
+function searchVideos() {
+  const keyword = document.getElementById('searchInput').value.trim().toLowerCase();
+  document.querySelectorAll('.video-card').forEach(card => {
+    card.style.display = card.innerText.toLowerCase().includes(keyword) ? '' : 'none';
+  });
+}
+function shuffleVideos() {
+  const grid = document.getElementById('videoGrid');
+  [...grid.children].sort(() => Math.random() - .5).forEach(card => grid.appendChild(card));
+}
+document.getElementById('searchInput').addEventListener('keydown', e => {
+  if (e.key === 'Enter') searchVideos();
+});
+</script>
+</body>
+</html>
