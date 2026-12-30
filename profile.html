@@ -57,20 +57,9 @@ main { max-width: 1150px; margin: 28px auto; padding: 0 20px; }
 .video-grid {
   display: grid; grid-template-columns: repeat(3,1fr); gap: 20px;
 }
-.video {
-  border-radius: 10px; overflow: hidden;
-  background: #f7f8fa; cursor: pointer;
-}
-.cover {
-  height: 150px; display: flex;
-  justify-content: center; align-items: center;
-  font-size: 42px; color: white;
-}
-.one { background: linear-gradient(135deg,#6a8dff,#a8c0ff); }
-.two { background: linear-gradient(135deg,#ff9a76,#ffd18a); }
-.three { background: linear-gradient(135deg,#4ab7a5,#a3e6ce); }
-.video p { font-size: 14px; padding: 13px; }
-.video small { color: #999; padding: 0 13px 13px; display: block; }
+
+
+
 @media(max-width:650px) {
   header { padding: 0 16px; }
   main { padding: 0 12px; margin-top: 15px; }
@@ -83,10 +72,11 @@ main { max-width: 1150px; margin: 28px auto; padding: 0 20px; }
   .video-grid { grid-template-columns: 1fr; }
 }
 </style>
+<link rel="stylesheet" href="common.css">
 </head>
 <body>
 <header>
-  <div class="logo" onclick="location.href='index.html'">bilibili</div>
+  <a class="logo" href="index.html">bilibili</a>
   <a href="index.html">← 返回首页</a>
 </header>
 
@@ -100,7 +90,7 @@ main { max-width: 1150px; margin: 28px auto; padding: 0 20px; }
         <h1>设计探索者</h1>
         <p>UID：100861 · 用设计记录生活</p>
       </div>
-      <button class="follow" onclick="followUser()">＋ 关注</button>
+      <button class="follow">＋ 关注</button>
     </div>
 
     <div class="stats">
@@ -112,37 +102,9 @@ main { max-width: 1150px; margin: 28px auto; padding: 0 20px; }
 
   <section class="content">
     <h2>我的投稿</h2>
-    <div class="video-grid">
-      <article class="video" onclick="location.href='video.html'">
-        <div class="cover one">💻</div>
-        <p>科技产品体验与未来趋势</p>
-        <small>12.8万播放</small>
-      </article>
-      <article class="video" onclick="location.href='video.html'">
-        <div class="cover two">📷</div>
-        <p>摄影入门：电影感画面</p>
-        <small>6.2万播放</small>
-      </article>
-      <article class="video" onclick="location.href='video.html'">
-        <div class="cover three">🎮</div>
-        <p>独立游戏推荐</p>
-        <small>20.1万播放</small>
-      </article>
-    </div>
-  </section>
+    <div class="video-grid"></div></section>
 </main>
 
-<script>
-function followUser() {
-  const button = document.querySelector('.follow');
-  if (button.innerText.includes('关注')) {
-    button.innerText = '✓ 已关注';
-    button.style.background = '#999';
-  } else {
-    button.innerText = '＋ 关注';
-    button.style.background = '#00a1d6';
-  }
-}
-</script>
+<script src="videos.js"></script>
 </body>
 </html>

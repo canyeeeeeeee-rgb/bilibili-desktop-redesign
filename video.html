@@ -54,11 +54,9 @@ h1 { font-size: 22px; margin: 22px 0 14px; }
   display: flex; align-items: center; justify-content: center;
   font-size: 27px; flex-shrink: 0;
 }
-.t1 { background: linear-gradient(135deg,#6a8dff,#a8c0ff); }
-.t2 { background: linear-gradient(135deg,#ff9a76,#ffd18a); }
-.t3 { background: linear-gradient(135deg,#4ab7a5,#a3e6ce); }
+
 .recommend p { font-size: 13px; line-height: 1.5; }
-.recommend small { color: #999; }
+
 @media(max-width:800px) {
   main { grid-template-columns: 1fr; }
   .side { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
@@ -71,10 +69,11 @@ h1 { font-size: 22px; margin: 22px 0 14px; }
   .side { display: block; }
 }
 </style>
+<link rel="stylesheet" href="common.css">
 </head>
 <body>
 <header>
-  <div class="logo" onclick="location.href='index.html'">bilibili</div>
+  <a class="logo" href="index.html">bilibili</a>
   <a href="index.html">← 返回首页</a>
 </header>
 
@@ -89,33 +88,21 @@ h1 { font-size: 22px; margin: 22px 0 14px; }
     <div class="meta">科技频道 · 12.8万播放 · 2026-12-30</div>
 
     <div class="actions">
-      <button onclick="alert('已点赞！')">👍 点赞</button>
-      <button onclick="alert('已收藏！')">⭐ 收藏</button>
-      <button onclick="alert('分享功能演示')">↗ 分享</button>
-    </div>
-
+      <button>👍 点赞</button>
+      <button>⭐ 收藏</button>
+      <button>↗ 分享</button>
+    </div><p role="status"></p>
     <div class="description">
       <strong>视频简介</strong>
       <p>欢迎来到视频播放页面。本页面展示视频信息、互动操作与相关推荐。</p>
-      <p>探索科技与设计的结合，发现更多有趣的内容。</p>
+      <p><a href="profile.html">查看创作者 · 设计探索者 →</a></p>
     </div>
   </section>
 
   <aside class="side">
     <h2>相关推荐</h2>
-    <div class="recommend">
-      <div class="thumb t1">💻</div>
-      <p>科技产品体验与未来趋势<br><small>8.6万播放</small></p>
-    </div>
-    <div class="recommend">
-      <div class="thumb t2">📷</div>
-      <p>摄影入门：电影感画面<br><small>6.2万播放</small></p>
-    </div>
-    <div class="recommend">
-      <div class="thumb t3">🎮</div>
-      <p>独立游戏推荐<br><small>20.1万播放</small></p>
-    </div>
-  </aside>
+    </aside>
 </main>
+<script src="videos.js"></script>
 </body>
 </html>
